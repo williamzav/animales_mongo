@@ -3,11 +3,11 @@ class Conexion {
     public static function conectar() {
         try {
             // Detectar si estamos en servidor o local
-            $esServidor = strpos($_SERVER['DOCUMENT_ROOT'], 'b221190107') !== false;
+            $esServidor = strpos($_SERVER['DOCUMENT_ROOT'], 'b221190069') !== false;
             
             if ($esServidor) {
                 // CONFIGURACIÓN PARA SERVIDOR
-                require_once $_SERVER['DOCUMENT_ROOT'] . "/b221190107/crud_animales/vendor/autoload.php";
+                require_once $_SERVER['DOCUMENT_ROOT'] . "/b221190069/crud_animales/vendor/autoload.php";
                 
                 $servidor = "localhost";
                 $puerto = "27017";
