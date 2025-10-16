@@ -6,8 +6,10 @@ class Conexion {
             $esServidor = strpos($_SERVER['DOCUMENT_ROOT'], 'b221190069') !== false;
             
             if ($esServidor) {
+                // ========================================
                 // CONFIGURACIÓN PARA SERVIDOR
-                require_once $_SERVER['DOCUMENT_ROOT'] . "/b221190069/crud_animales/vendor/autoload.php";
+                // ========================================
+                require_once $_SERVER['DOCUMENT_ROOT'] . "/b221190069/animales_mongo/vendor/autoload.php";
                 
                 $servidor = "localhost";
                 $puerto = "27017";
@@ -17,7 +19,9 @@ class Conexion {
                 $cadenaConexion = "mongodb://$usuario:$password@$servidor:$puerto/$BD?authSource=admin";
                 
             } else {
+                // ========================================
                 // CONFIGURACIÓN PARA LOCAL
+                // ========================================
                 require_once __DIR__ . "/../vendor/autoload.php";
                 
                 $servidor = "127.0.0.1";
@@ -40,7 +44,8 @@ class Conexion {
             return $database;
             
         } catch (MongoDB\Driver\Exception\AuthenticationException $e) {
-            die("❌ Error de autenticación MongoDB: " . $e->getMessage());
+            die("❌ Error de autenticación MongoDB: " . $e->getMessage() . 
+                "<br>Verifica usuario y contraseña en la base de datos.");
         } catch (MongoDB\Driver\Exception\ConnectionException $e) {
             die("❌ Error de conexión MongoDB: Asegúrate de que MongoDB esté corriendo. " . $e->getMessage());
         } catch (\Throwable $th) {
