@@ -1,0 +1,25 @@
+use b221190069_crud;
+
+db.animales.insertMany([
+    {
+        nombre_mascota: "Rex",
+        edad: 3,
+        especie: "Perro",
+        raza: "Pastor Alemán",
+        nombre_dueno: "José Hernández"
+    },
+    {
+        nombre_mascota: "Luna",
+        edad: 2,
+        especie: "Gato",
+        raza: "Siamés",
+        nombre_dueno: "María García"
+    },
+    {
+        nombre_mascota: "Max",
+        edad: 5,
+        especie: "Perro",
+        raza: "Golden Retriever",
+        nombre_dueno: "Carlos López"
+    }
+])
